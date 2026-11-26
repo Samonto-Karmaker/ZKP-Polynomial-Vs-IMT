@@ -1,0 +1,25 @@
+Benchmark System Information
+============================
+Env-Slug:        macos-m5
+Run-ID:          macos-m5-20261126-1315
+Timestamp (UTC): 2026-11-26T13:15:03Z (time of last result write; run start not recorded)
+Code Commit:     bd8e0710627eb3914339df00ba77f3ae72a8ec38 (HEAD of branch static-merkel-tree; working tree also had uncommitted Prover.toml changes written by the run)
+Command:         node benchmark.js
+Raw Output:      smt_results_20261126-1315.csv, polynomial_results_20261126-1315.csv (new rows only, unedited; stdout log not captured)
+
+Device:          MacBook Air (Mac17,3)
+Chip/CPU:        Apple M5
+Cores:           10 (4 Super and 6 Efficiency)
+RAM:             24 GB
+OS:              macOS 27.2.1 (build 26B131)
+Architecture:    arm64
+Kernel:          Darwin 27.2.0
+Environment:     native
+
+Toolchain
+---------
+Node.js:         v26.13.1
+npm:             11.20.0
+Nargo:           1.0.0-beta.15
+Barretenberg bb: 3.0.0-nightly.20251104
+Python:          3.9.6 (only used for the results notebook, not the benchmark)
