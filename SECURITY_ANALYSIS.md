@@ -1,131 +1,73 @@
-## Security Analysis and Proofs
+# Security analysis summary
 
-In this section, we formalize the security properties of **Polynomial Equation Batching (PEB)** and compare them against **Incremental Merkle Trees (IMT)** under a unified authenticated accumulator model. We show that PEB satisfies all core security properties traditionally required of IMTs and is therefore **at least as secure**, under standard cryptographic assumptions.
+This file summarizes the security analysis of Polynomial Equation Batching (PEB) from the paper that accompanies this artifact.
+It is a summary. The definitions and proofs are in the paper.
+The benchmarks in this repository measure performance only. They do not test security.
 
----
+## Constructions
 
-### Model and Notation
+PEB commits to a batch of up to 128 members as the roots of one monic polynomial over the BN254 scalar field.
+The public state of a batch is one Poseidon2 hash of the coefficient vector.
+A member proves membership with a zero-knowledge proof that the polynomial evaluates to zero at the member's root.
 
-Let $ \mathbb{F} $ be a finite field of size exponential in the security parameter $ \lambda $. Let Poseidon be modeled as a collision-resistant hash function.
+| Variant | Root of the polynomial | Extra assumption |
+|---|---|---|
+| PEB-A | the member secret | Private Polynomial Assumption: the issuer keeps the coefficient vector private and never discloses any coefficient |
+| PEB-B | Poseidon2 of the member secret | none beyond the common assumptions |
 
-#### Polynomial Equation Batching (PEB)
+The Merkle baselines (IMT and SMT) hash each secret into a leaf. They share one membership circuit and differ only in how the tree is built.
 
-The membership structure is defined by a polynomial:
+## Model
 
-$$
-P(x) = \prod_{i=1}^{n} (x - r_i)
-$$
+- The issuer builds every batch, keeps the secrets and the coefficient vectors, and acts as the prover.
+- The issuer posts each batch commitment to a public log. The log authenticates who posts.
+- A verifier has a registered verifier key. The nullifier is derived from the member secret and that key.
+- The adversary sees the proving key, the verification key, the log and the member references. It never sees the secrets or the coefficient vectors.
+  It may act as a verifier and may request proofs adaptively.
 
-where each $ r_i \in \mathbb{F} $ represents a registered user.
+## Assumptions
 
-Membership is proven by showing:
+- Collision resistance and preimage resistance of Poseidon2.
+- Zero-knowledge and simulation-extractability of the zk-SNARK (UltraHonk). The SNARK uses a universal structured reference string.
+- Keyed indistinguishability of Poseidon2. This is a non-standard assumption. It is used only for nullifier unlinkability.
 
-$$
-P(s) = 0
-$$
+## Properties
 
-for a private witness $ s = r_i $.
+| Property | PEB-A | PEB-B |
+|---|---|---|
+| Correctness | yes | yes |
+| Zero-knowledge | yes | yes |
+| Soundness (forgery bound) | q * eps_ZK + eps_SE + eps_Poseidon | q * eps_ZK + eps_SE + 2 * eps_Poseidon |
+| State binding | yes, under collision resistance | yes, under collision resistance |
+| Append-only consistency | yes, up to the batch capacity | yes, up to the batch capacity |
+| Public verifiability | yes | yes |
+| Revocation | possible in principle by regenerating the batch | possible in principle by regenerating the batch |
 
-The committed state is the hash of all coefficients of $ P $.
+Here q is the number of proof queries. eps_ZK, eps_SE and eps_Poseidon bound the zero-knowledge advantage, the extractor failure and the collision advantage.
+Revocation is not implemented or benchmarked. Revoking one member changes the batch commitment. All proofs against the old commitment are then rejected.
 
-#### Incremental Merkle Tree (IMT)
+## Algebraic attacks on PEB
 
-The membership structure is a binary Merkle tree where each leaf corresponds to a user commitment. The committed state is the Merkle root.
+- **Full-vector leakage.** If the coefficient vector of a PEB-A batch is exposed, root finding over the field recovers every member secret in the batch.
+- **Multi-state polynomial division.** Two exposed versions of the same batch polynomial are linked by their quotient or greatest common divisor.
+  In PEB-A this recovers the changed secret.
 
-Membership is proven via a Merkle authentication path.
+PEB-B roots are Poseidon2 hashes of the secrets. Leaked coefficients reveal only hashed roots.
+For high-entropy secrets, recovering a secret from such a root requires breaking the preimage resistance of Poseidon2.
+PEB-A relies on custody instead. Only the issuer holds the vector and only the commitment is published.
 
----
+The choice between the variants is a custody question. It is not a security ranking.
 
-### Security Properties
+## Comparison with Merkle trees
 
-We analyze six standard security properties.
+This analysis does not claim that PEB is at least as secure as a Merkle tree, or strictly better.
+Merkle trees store hashed leaves, so they do not have the algebraic exposure above.
+PEB-A adds an operational assumption. PEB-B removes it for high-entropy secrets.
 
----
+## Limits
 
-### Correctness
-
-**Definition.** For any honestly constructed structure and any registered user $ r_i $, an honest prover can generate a proof that is accepted by the verifier.
-
-**PEB.** Since $ r_i $ is a root of $ P(x) $, evaluation yields $ P(r_i) = 0 $. The circuit enforces this condition explicitly. Therefore, honest membership proofs always verify.
-
-**IMT.** Correctness follows from the correctness of Merkle authentication paths.
-
-**Conclusion.** Both constructions satisfy correctness.
-
----
-
-### Membership Soundness
-
-**Definition.** No probabilistic polynomial-time (PPT) adversary can produce a valid proof for an element not in the committed set.
-
-**PEB.** Suppose an adversary produces $ s $ such that $ P(s) = 0 $ but $ s \notin \{r_1, \dots, r_n\} $. This implies finding a nontrivial root of $ P(x) $ without knowledge of the factorization, which contradicts the binding of the polynomial commitment and the soundness of the ZK proof system.
-
-**IMT.** Soundness reduces to the collision resistance of the hash function.
-
-**Conclusion.** Membership soundness in PEB is at least as strong as IMT.
-
----
-
-### State Binding
-
-**Definition.** A committed state uniquely binds to a single set of members.
-
-**PEB.** The commitment is the Poseidon hash of all polynomial coefficients. Any change to the member set alters at least one coefficient, producing a different commitment. Under hash collision resistance, the committed polynomial is binding.
-
-**IMT.** The Merkle root binds the entire tree structure.
-
-**Conclusion.** PEB achieves equivalent state binding to IMT.
-
----
-
-### Append-Only Consistency
-
-**Definition.** The structure evolves monotonically; previous members remain valid after updates.
-
-**PEB.** Appending a user corresponds to multiplying $ P(x) $ by $ (x - r) $. This operation is verifiable and monotonic. Deletions are disallowed without additional proofs, preserving append-only consistency.
-
-**IMT.** New leaves are appended, and internal nodes are recomputed. Deletions are not supported.
-
-**Conclusion.** Both constructions satisfy append-only consistency.
-
----
-
-### Public Verifiability
-
-**Definition.** Any verifier can check membership proofs using only public data.
-
-**PEB.** Verification requires the public polynomial commitment and the zero-knowledge proof. No secret state is needed.
-
-**IMT.** Verification requires the public Merkle root and authentication path.
-
-**Conclusion.** Both systems are publicly verifiable.
-
----
-
-### Revocation Support
-
-**Definition.** Ability to invalidate previously valid members without compromising security.
-
-**PEB.** Revocation is supported via auxiliary append-only structures (e.g., revocation polynomials or epochs). Direct deletion is algebraically possible but cryptographically disallowed to preserve state binding.
-
-**IMT.** Revocation is handled via revocation lists or epoch-based trees.
-
-**Conclusion.** PEB supports revocation under the same assumptions as IMT.
-
----
-
-### Security Theorem
-
-**Theorem 1.** Assuming collision resistance of Poseidon and soundness of the underlying zero-knowledge proof system, Polynomial Equation Batching satisfies correctness, membership soundness, state binding, append-only consistency, public verifiability, and revocation support. Moreover, it is **at least as secure** as Incremental Merkle Trees under the authenticated accumulator model.
-
-**Proof Sketch.** Each security property of IMT reduces to either hash collision resistance or monotonic state evolution. PEB satisfies the same properties under identical assumptions. Therefore, any successful attack on PEB implies a corresponding attack on IMT or on the underlying cryptographic primitives.
-
----
-
-### Discussion
-
-The empirical results demonstrate that PEB achieves equivalent security guarantees while significantly outperforming IMT in population time and maintaining comparable proof sizes and verification costs. Thus, PEB offers a strictly better performance–security tradeoff for large-scale membership systems.
-
----
-
-**Conclusion.** Polynomial Equation Batching is a secure, efficient, and scalable alternative to Incremental Merkle Trees for append-only membership verification.
+- Proving is issuer-custodial. Members cannot prove membership alone in the default model. The issuer must stay online and sees every verification request.
+- Nullifiers do not expire when a member's status changes.
+- There is no claim of membership-set hiding, side-channel resistance or post-quantum security.
+- The batch size of 128 is fixed at compile time.
+- The performance results come from single runs per machine.

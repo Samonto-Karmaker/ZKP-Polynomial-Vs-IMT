@@ -1,3 +1,8 @@
+> **Note.** The steps below were written for an earlier version of this project.
+> `nargo prove` and `nargo verify` do not exist in Nargo 1.0.0-beta.15.
+> The benchmark uses `nargo compile`, `nargo execute`, `bb write_vk`, `bb prove` and `bb verify`.
+> See `test_circuit.sh` for the exact commands. For the benchmark itself see the README in the repository root.
+
 # B2B Membership Zero-Knowledge Proof System
 
 A privacy-preserving membership verification system for B2B organizations using zero-knowledge proofs. This project enables organizations to verify business relationships without revealing sensitive membership information.
@@ -162,15 +167,17 @@ flowchart TD
     polynomial = ["0x...", "0x...", ...]
     ```
 
-2. **Generate the proof**:
+2. **Generate the witness, key and proof**:
 
     ```bash
-    nargo prove
+    nargo execute
+    bb write_vk -b ./target/b2b_membership.json -o ./target --oracle_hash keccak
+    bb prove -b ./target/b2b_membership.json -w ./target/b2b_membership.gz -o ./target --oracle_hash keccak
     ```
 
 3. **Verify the proof**:
     ```bash
-    nargo verify
+    bb verify -k ./target/vk -p ./target/proof --oracle_hash keccak
     ```
 
 ## 🔧 Circuit Parameters
