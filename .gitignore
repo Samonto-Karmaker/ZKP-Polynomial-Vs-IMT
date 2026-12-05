@@ -10,6 +10,7 @@ users.csv
 !imt_results.csv
 !polynomial_results.csv
 !circuit_complexity.csv
+!results/**/*.csv
 
 # Build artifacts
 target/
