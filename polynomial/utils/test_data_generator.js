@@ -3,7 +3,6 @@
 const crypto = require("crypto")
 const fs = require("fs")
 const path = require("path")
-// const circomlibjs = require("circomlibjs");  // we may still keep this for fallback
 
 const { poseidon2Hash } = require("@zkpassport/poseidon2") // the Poseidon2 library you just installed
 
