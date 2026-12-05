@@ -125,18 +125,17 @@ jupyter nbconvert --to notebook --execute --inplace IMT_vs_PEB.ipynb
 ## Repository layout
 
 ```
-benchmark.js               Benchmark driver
+benchmark.js             Benchmark driver
 imt_results.csv          Baseline results
-polynomial_results.csv    PEB results
-IMT_vs_PEB.ipynb          Results notebook (requirements.txt)
-graphs/                   Figures
-results/                  Raw rows and system details for each run
-circuit_complexity.csv    Opcode counts (circuit_info.sh regenerates it)
-SECURITY_ANALYSIS.md      Security analysis summary
-protocal.md               Protocol diagram
-CLEANUP_LOG.md            Changes made to prepare this artifact
-IMT/                      Merkle circuit and helpers
-polynomial/               PEB circuit and helpers
+polynomial_results.csv   PEB results
+IMT_vs_PEB.ipynb         Results notebook (requirements.txt)
+graphs/                  Figures
+results/                 Raw rows and system details for each run
+circuit_complexity.csv   Opcode counts (circuit_info.sh regenerates it)
+SECURITY_ANALYSIS.md     Security analysis summary
+protocal.md              Protocol diagram
+IMT/                     Merkle circuit and helpers
+polynomial/              PEB circuit and helpers
 ```
 
 ## Citation and license
