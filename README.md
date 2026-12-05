@@ -154,7 +154,7 @@ One row per block of 14 rows in the root CSVs, in file order. Raw rows and `syst
 | Run | Folder | Hardware | OS | Node / npm |
 |---|---|---|---|---|
 | 1 (primary) | [ubuntu-ryzen7-7840u](results/ubuntu-ryzen7-7840u/system_info.txt) | AMD Ryzen 7 7840U, 8 cores, 32 GB | Ubuntu 24.04.4, native | not recorded |
-| 2 (repro.) | [wsl2-ryzen5-7530u](results/wsl2-ryzen5-7530u/system_info.txt) | AMD Ryzen 5 7530U, 6 cores, 32 GB | Ubuntu 24.04.1, WSL2 | v22.16.0 / 11.10.0 (read from the current machine) |
+| 2 (repro.) | [wsl2-ryzen5-7530u](results/wsl2-ryzen5-7530u/system_info.txt) | AMD Ryzen 5 7530U, 6 cores, 32 GB | Ubuntu 24.04.1, WSL2 | v22.16.0 / 11.10.0 |
 | 3 | [macos-m5](results/macos-m5/system_info.txt) | MacBook Air (Mac17,3), Apple M5, 24 GB | macOS 27.2.1 | v26.13.1 / 11.20.0 |
 
 All runs used Nargo 1.0.0-beta.15 and bb 3.0.0-nightly.20251104. Runs 1 and 2 were reconstructed from author-provided information. Dates, commands and some versions were not recorded and say `not recorded` in `system_info.txt`. Nothing was re-run.
