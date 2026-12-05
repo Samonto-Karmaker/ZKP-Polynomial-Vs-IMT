@@ -1,3 +1,8 @@
+> **Note.** The steps below were written for an earlier version of this project.
+> `nargo prove` and `nargo verify` do not exist in Nargo 1.0.0-beta.15.
+> The benchmark uses `nargo compile`, `nargo execute`, `bb write_vk`, `bb prove` and `bb verify`.
+> See `test_circuit.sh` for the exact commands. For the benchmark itself see the README in the repository root.
+
 # B2B Membership Zero-Knowledge Proof System
 
 A privacy-preserving membership verification system for B2B organizations using zero-knowledge proofs. This project enables organizations to verify business relationships without revealing sensitive membership information.
@@ -20,7 +25,7 @@ This system uses polynomial-based zero-knowledge proofs to verify organizational
 ### Core Components
 
 1. **Polynomial Generation**: Organizations generate polynomials where member secrets are roots
-2. **Batch Management**: Members are organized into batches of up to 2047 users per polynomial
+2. **Batch Management**: Members are organized into batches of up to 128 users per polynomial
 3. **Hash Commitment**: Polynomial hashes are published on-chain for integrity verification
 4. **ZK Circuit**: Noir-based circuit for generating membership proofs
 5. **Nullifier System**: Enables efficient verification caching to avoid redundant proof checks
@@ -29,7 +34,7 @@ This system uses polynomial-based zero-knowledge proofs to verify organizational
 ### Cryptographic Primitives
 
 -   **Hash Function**: Poseidon2 for efficient zk-SNARK operations
--   **Polynomial Evaluation**: Efficient computation up to degree 2047 per batch
+-   **Polynomial Evaluation**: Efficient computation up to degree 128 per batch
 -   **Batch Scaling**: Independent polynomial equations for unlimited membership growth
 -   **Nullifier Generation**: Deterministic verification cache identifiers
 -   **Commitment Scheme**: Hash-based polynomial commitments
@@ -160,15 +165,17 @@ flowchart TD
     polynomial = ["0x...", "0x...", ...]
     ```
 
-2. **Generate the proof**:
+2. **Generate the witness, key and proof**:
 
     ```bash
-    nargo prove
+    nargo execute
+    bb write_vk -b ./target/b2b_membership.json -o ./target --oracle_hash keccak
+    bb prove -b ./target/b2b_membership.json -w ./target/b2b_membership.gz -o ./target --oracle_hash keccak
     ```
 
 3. **Verify the proof**:
     ```bash
-    nargo verify
+    bb verify -k ./target/vk -p ./target/proof --oracle_hash keccak
     ```
 
 ## 🔧 Circuit Parameters

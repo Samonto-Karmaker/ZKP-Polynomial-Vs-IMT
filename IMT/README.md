@@ -1,3 +1,8 @@
+> **Note.** The steps below were written for an earlier version of this project.
+> `nargo prove` and `nargo verify` do not exist in Nargo 1.0.0-beta.15.
+> The benchmark uses `nargo compile`, `nargo execute`, `bb write_vk`, `bb prove` and `bb verify`.
+> See `test_circuit.sh` for the exact commands. For the benchmark itself see the README in the repository root.
+
 # B2B Membership Zero-Knowledge Proof System (IMT)
 
 An alternative implementation of the B2B Membership ZKP system using **Incremental Merkle Trees** instead of polynomial commitments.
@@ -74,16 +79,18 @@ cd circuit
 nargo compile
 ```
 
-### 3. Generate Proof
+### 3. Generate witness, verification key and proof
 
 ```bash
-nargo prove
+nargo execute
+bb write_vk -b ./target/b2b_membership_imt.json -o ./target --oracle_hash keccak
+bb prove -b ./target/b2b_membership_imt.json -w ./target/b2b_membership_imt.gz -o ./target --oracle_hash keccak
 ```
 
 ### 4. Verify Proof
 
 ```bash
-nargo verify
+bb verify -k ./target/vk -p ./target/proof --oracle_hash keccak
 ```
 
 ### Full Test (requires bash)
