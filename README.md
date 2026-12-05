@@ -1,32 +1,42 @@
-# Zero-knowledge set membership benchmarks: SMT vs PEB-A
+# Zero-knowledge set membership: SMT vs PEB-A
 
-Benchmarks of zero-knowledge set membership proofs. The circuits are written in [Noir](https://noir-lang.org/) and proved with [Barretenberg](https://github.com/AztecProtocol/aztec-packages) (`bb`, UltraHonk). The script compares a Merkle tree baseline with Polynomial Equation Batching (PEB) for 128 to 1,048,576 members.
+Benchmarks for zero-knowledge set membership proofs. A Merkle tree baseline is compared with Polynomial Equation Batching (PEB) for 128 to 1,048,576 members. The circuits are written in [Noir](https://noir-lang.org/) and proved with [Barretenberg](https://github.com/AztecProtocol/aztec-packages) (`bb`, UltraHonk).
 
-**This branch (`static-merkel-tree`) compares a static Merkle tree (SMT) with PEB-A.** The tree is rebuilt in one bulk pass for every user count.
+**This branch (`static-merkel-tree`): static Merkle tree (SMT) vs PEB-A.** The tree is rebuilt in one bulk pass for every user count. The folder `IMT/` and the Noir package `b2b_membership_imt` keep their names from the IMT branches. The circuit is the same.
 
-| Branch | Baseline | PEB variant | Results files |
+| Branch | Baseline | PEB variant |
+|---|---|---|
+| `main` | IMT | PEB-A |
+| `v2-hardened-version` | IMT | PEB-B |
+| `static-merkel-tree` (this branch) | SMT | PEB-A |
+| `v2-static-merkel-tree` | SMT | PEB-B |
+
+PEB-A uses the member secret as a root of the batch polynomial. PEB-B uses Poseidon2 of the secret.
+
+## Results
+
+Mean over the 14 user counts. The speedup is the per-user population time of SMT divided by that of PEB-A. The overhead is the extra proof generation time of PEB-A.
+
+| Run | Machine | Population speedup | Proof overhead |
 |---|---|---|---|
-| `main` | IMT (incremental) | PEB-A | `imt_results.csv`, `polynomial_results.csv` |
-| `v2-hardened-version` | IMT (incremental) | PEB-B | `imt_results.csv`, `polynomial_results.csv` |
-| `static-merkel-tree` (this branch) | SMT (static, bulk build) | PEB-A | `smt_results.csv`, `polynomial_results.csv` |
-| `v2-static-merkel-tree` | SMT (static, bulk build) | PEB-B | `smt_results.csv`, `polynomial_results.csv` |
+| 1 | AMD Ryzen 7 7840U, Ubuntu 24.04 (primary) | 15.71x | 30.4% |
+| 2 | AMD Ryzen 5 7530U, Ubuntu 24.04 on WSL2 (reproduction) | 15.81x | 18.4% |
+| 3 | Apple M5, macOS 27.2 | 17.87x | 32.9% |
 
-PEB-A uses the raw member secret as a root of the batch polynomial. PEB-B uses Poseidon2 of the secret.
+Proof size is 7104 bytes for the Merkle circuit and 7488 bytes for PEB-A. The verification key is 1888 bytes. These are identical in every run. Timings depend on the machine, so compare ratios within a run and not absolute times across machines. Raw rows and system details for each run are in `results/<run folder>/`.
 
-**Naming.** This branch keeps the names from the IMT branches: the folder `IMT/`, the Noir package `b2b_membership_imt` and the helper `IMT/utils/benchmark_imt_helper.js`. Renaming them would change the `nargo` artifact names and the `benchmark.js` arguments. The circuit is the same Merkle membership circuit. Only the tree build differs.
+## Setup
 
-## Quick start
+Use Linux, macOS or WSL2. Tool versions used for all results:
 
-Use Linux or macOS. On Windows use WSL2. Native Windows was not tested.
-
-| Tool | Version used for the shipped results |
+| Tool | Version |
 |---|---|
 | Nargo (Noir) | 1.0.0-beta.15 |
 | Barretenberg `bb` | 3.0.0-nightly.20251104 |
-| Node.js | v22.16.0 and v26.13.1. Older versions were not tested. |
+| Node.js | v22 or newer |
 | Python (notebook only) | 3.13 |
 
-Install Nargo and `bb` with the official installers from the [Noir docs](https://noir-lang.org/docs/getting_started/quick_start), then open a new shell:
+Install the tools with the official installers ([Noir docs](https://noir-lang.org/docs/getting_started/quick_start)), then open a new shell:
 
 ```bash
 curl -L https://raw.githubusercontent.com/noir-lang/noirup/refs/heads/main/install | bash
@@ -35,174 +45,100 @@ curl -L https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/head
 bbup -v 3.0.0-nightly.20251104
 ```
 
-Get the code and install the Node packages. Run the two `npm install` commands once. A fresh clone fails with `Cannot find module` without them.
+Get the code and install the Node packages once:
 
 ```bash
-git clone <ANONYMIZED-REPO-URL>
-cd <repo-folder>
+git clone <ANONYMIZED-REPO-URL> && cd <repo-folder>
 git checkout static-merkel-tree
 (cd IMT && npm install)
 (cd polynomial && npm install)
 ```
 
-Network access is needed for `npm install`, for `nargo compile` (it fetches the Noir `poseidon` library, tag `v0.1.1`, from GitHub) and for the `bb` CRS download on first use.
+Network access is needed for `npm install`, for `nargo compile` (it fetches the Noir `poseidon` library) and for the `bb` CRS download on first use.
 
-**Smoke test.** This runs one small count and leaves the shipped CSVs alone:
+## Run
+
+Run all commands from the repository root.
 
 ```bash
-node benchmark.js --dry-run --count=128
+node benchmark.js --dry-run --count=128   # smoke test, about 15 seconds
+node benchmark.js --count=N               # one user count
+node benchmark.js                         # all 14 counts, 128 to 1,048,576
 ```
 
-It takes about 15 seconds on the Run 2 machine (we measured 14 to 16 seconds, without `npm install`). It writes `smt_results_dryrun.csv` and `polynomial_results_dryrun.csv`. Expect `proof_size_bytes` 7104 for the Merkle circuit and 7488 for PEB-A, and `vk_size_bytes` 1888 for both.
+The smoke test writes `smt_results_dryrun.csv` and `polynomial_results_dryrun.csv`, so the shipped results stay untouched. Expect proof sizes of 7104 and 7488 bytes and a vk size of 1888 bytes. A full run takes from about an hour to several hours depending on the machine.
 
-## Running the benchmark
-
-Run everything from the repository root.
-
-| Command | Effect |
-|---|---|
-| `node benchmark.js` | All 14 user counts from 128 to 1,048,576. Appends to `smt_results.csv` and `polynomial_results.csv`. |
-| `node benchmark.js --count=N` | One user count N. |
-| `node benchmark.js --dry-run` | Writes `*_dryrun.csv` files and keeps the `temp_*` files. It still compiles, proves and verifies, so it is not shorter. |
-
-Results are **appended**. The header is written only if the file does not exist. A full run adds a block of 14 rows and there is no run column. To start clean, move the CSV files away first. `git checkout -- <file>` restores the shipped ones.
-
-`users.csv` is created in the repository root and reused by later runs. It is not tracked by git. Delete it if a run fails (see Troubleshooting).
-
-**Threads.** The script sets no thread count. `bb` uses all hardware threads by default (`num threads: 12` on the Run 2 machine). Set `HARDWARE_CONCURRENCY=1` before the command to limit it.
-
-**Runtime.** The CSVs do not record total run time. They record the population time:
-
-| Run | SMT population | PEB-A population |
-|---|---|---|
-| 1 | 10 min | 37 s |
-| 2 | 28 min | 108 s |
-| 3 | 7 min | 24 s |
-
-The population value is the sum of the 14 per-count rebuilds. Compile, witness, key generation and proofs add more. They were not recorded. A full run probably takes from about an hour to several hours. This is an estimate. Memory use at 1,048,576 users was not measured. The shipped runs used machines with 24 to 32 GB of RAM.
+Results are appended to `smt_results.csv` and `polynomial_results.csv`. Each full run adds a block of 14 rows. Move the files away first to start clean. `bb` uses all hardware threads by default. Set `HARDWARE_CONCURRENCY=<n>` to limit it.
 
 ## What is measured
 
 ```mermaid
 flowchart LR
-    A[users.csv] --> B[Populate structure]
-    B --> C[Measure storage]
-    C --> D[Sample 5 users]
-    D --> E[nargo compile and execute]
-    E --> F[bb write_vk]
-    F --> G[bb prove: timed]
-    G --> H[bb verify: timed]
-    H --> I[Append CSV row]
+    A[Populate structure] --> B[Measure storage]
+    B --> C[Sample 5 users]
+    C --> D[nargo compile and execute]
+    D --> E[bb write_vk]
+    E --> F[bb prove]
+    F --> G[bb verify]
+    G --> H[Append CSV row]
 ```
-
-The steps from `nargo compile` run once for the baseline circuit and once for the PEB circuit, for every user count.
 
 | Column | Meaning |
 |---|---|
-| `user_count` | Members in the structure |
-| `proof_size_bytes`, `vk_size_bytes` | Size of the `proof` and `vk` files written by `bb` |
-| `proof_gen_time_ms` | Mean wall time of the `bb prove` process over the 5 sampled users |
-| `verification_time_ms` | Mean wall time of the `bb verify` process over the 5 sampled users |
-| `total_population_time_ms` | Time to build the structure (see below) |
-| `avg_population_time_ms` | `total_population_time_ms` divided by `user_count` |
-| `total_structure_storage_bytes` | Size of the serialized structure. For PEB it is the coefficient file plus the user-to-batch map. |
+| `proof_gen_time_ms`, `verification_time_ms` | Mean wall time of the `bb prove` and `bb verify` processes over the 5 sampled users |
+| `total_population_time_ms` | Time to build the structure in memory. Per count. The structure is rebuilt from all secrets for every count. |
+| `avg_population_time_ms` | Population time divided by `user_count` |
+| `proof_size_bytes`, `vk_size_bytes` | Size of the proof and verification key files |
+| `total_structure_storage_bytes` | Size of the serialized structure |
 
-**Population time is per count, not cumulative.** For every user count the SMT and the PEB batches are rebuilt from scratch from all secrets. The value is the time of that one rebuild.
-
-The population timer covers the in-memory build only. It excludes user generation, serialization, `Prover.toml` generation and all `nargo` and `bb` steps. The PEB commitment hash is computed when `Prover.toml` is written for a sampled user, so it is outside the timer. The proof and verify timers wrap the whole `bb` process, including process start, file reads and CRS loading. Sampled users are drawn with an unseeded `Math.random`, so they differ between runs.
+The population timer excludes user generation, serialization and all `nargo` and `bb` steps.
 
 ## Implementation
 
 | Item | Value |
 |---|---|
-| Field | BN254 scalar field |
-| Hashing | Poseidon2. Off-circuit `@zkpassport/poseidon2` 0.6.2. In-circuit `noir-lang/poseidon` `v0.1.1`. |
-| Proving | `bb prove` with no `--scheme` flag (reports `ultra_honk`) and `--oracle_hash keccak` on `write_vk`, `prove` and `verify` |
-| Tree depth | 20 (up to 1,048,576 members) |
+| Field and hash | BN254, Poseidon2 (`@zkpassport/poseidon2` off-circuit, `noir-lang/poseidon` v0.1.1 in-circuit) |
+| Proving | UltraHonk with `--oracle_hash keccak` |
+| Tree depth | 20 |
 | PEB batch | 128 members, polynomial of 129 coefficients |
-| Verifier key input | SHA-256 of `benchmark_vk_123`, reduced to the field |
-| User secret | SHA-256 of email plus salt, reduced to the field |
+| Baseline build | Bottom-up in one pass over all leaves, with precomputed zero hashes |
+| PEB build | Members are cut into chunks of 128 in user order |
+| Nullifier | Poseidon2(secret, verifier key) in both circuits |
+| Circuit size (SMT) | 169 ACIR opcodes, 1795 UltraHonk gates |
+| Circuit size (PEB-A) | 304 ACIR opcodes, 3655 UltraHonk gates |
 
-**SMT.** The tree is built bottom-up in one pass over all leaves. Empty subtrees use precomputed zero hashes. **PEB batches.** Members are cut into chunks of 128 in user order. Each chunk is built by multiplying out `(x - root)` for each member.
-
-**PEB-A.** The root is the secret. The nullifier is Poseidon2(secret, verifier_key), as in the Merkle circuit. 
-The PEB circuit evaluates the polynomial with a running power of the root, not with Horner's form.
-
-| Circuit | ACIR opcodes | Brillig opcodes | UltraHonk gates |
-|---|---|---|---|
-| SMT (Merkle membership) | 169 | 9 | 1795 |
-| PEB-A | 304 | 0 | 3655 |
-
-Opcode counts are in `circuit_complexity.csv` (`circuit_info.sh` regenerates it with `nargo info`). Gate counts come from `bb gates`.
-
-## What to expect
-
-**Identical on any machine with this toolchain:** proof size 7104 bytes (Merkle) and 7488 bytes (PEB), vk size 1888 bytes, the circuit sizes above, and 14 rows per full run.
-
-**Varies:** all timing columns, the sampled users, and storage size by less than 0.01 percent at 1,048,576 users. For example the SMT proof time at 128 users was 130 ms, 467 ms and 67 ms in Runs 1, 2 and 3.
-
-Compare ratios between baseline and PEB from the same run. Do not compare absolute times across machines or branches. The notebook prints the two headline numbers per run: the mean over the 14 user counts of the per-user population ratio and of the proof generation overhead. The shipped values are:
-
-| Run | Mean SMT / PEB-A per-user population ratio | Mean proof generation overhead of PEB-A |
-|---|---|---|
-| 1 | 15.71x | 30.44% |
-| 2 | 15.81x | 18.45% |
-| 3 | 17.87x | 32.91% |
-
-## Tested environments
-
-One row per block of 14 rows in the root CSVs, in file order. Raw rows and `system_info.txt` are in `results/<folder>/`.
-
-| Run | Folder | Hardware | OS | Node / npm |
-|---|---|---|---|---|
-| 1 (primary) | [ubuntu-ryzen7-7840u](results/ubuntu-ryzen7-7840u/system_info.txt) | AMD Ryzen 7 7840U, 8 cores, 32 GB | Ubuntu 24.04.4, native | not recorded |
-| 2 (repro.) | [wsl2-ryzen5-7530u](results/wsl2-ryzen5-7530u/system_info.txt) | AMD Ryzen 5 7530U, 6 cores, 32 GB | Ubuntu 24.04.1, WSL2 | v22.16.0 / 11.10.0 |
-| 3 | [macos-m5](results/macos-m5/system_info.txt) | MacBook Air (Mac17,3), Apple M5, 24 GB | macOS 27.2.1 | v26.13.1 / 11.20.0 |
-
-All runs used Nargo 1.0.0-beta.15 and bb 3.0.0-nightly.20251104. Runs 1 and 2 were reconstructed from author-provided information. Dates, commands and some versions were not recorded and say `not recorded` in `system_info.txt`. Nothing was re-run.
-
-## Figures and the notebook
+## Figures
 
 ```bash
 pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace IMT_vs_PEB.ipynb
 ```
 
-The notebook reads `smt_results.csv` and `polynomial_results.csv` from its folder and writes figures to `graphs/`. It finds runs by itself: a new run starts where `user_count` returns to its smallest value. It stops with a clear error if a CSV is missing or the two files do not match. An incomplete last block gives a warning and is left out. Settings are in the first code cell: `RUN_META` (labels), `AGGREGATE_RUNS` (runs used for averages, default `[1, 2]`) and `COMBINED_FIGURE_RUNS`.
-
-**To add a run:** run `node benchmark.js` on the new machine, optionally add a `RUN_META` entry (`label`, `hardware`, `os`, `tools`), and rerun the notebook. Add a `results/<env-slug>/` folder if you want to keep the provenance. The notebook does not read it.
+`IMT_vs_PEB.ipynb` reads `smt_results.csv` and `polynomial_results.csv`, detects the runs by itself and writes the figures to `graphs/`. To add a run, execute `node benchmark.js` on the new machine, optionally describe the machine in `RUN_META` (first code cell), and rerun the notebook.
 
 ## Troubleshooting
 
-**A run fails.** Delete `users.csv` and run again. This branch rebuilds from all secrets for every count, so a stale `users.csv` is not a problem here (we ran `--count=128` with a 1024-user file). The IMT branches are affected by a stale file.
-
-**`nargo` or `bb` not found.** The installers use `~/.nargo/bin` and `~/.bb`. Open a new shell or add them to `PATH`. Non-interactive shells may skip `.bashrc`.
-
-**Out of memory.** Run one count at a time with `--count=N`. You can raise the Node heap with `NODE_OPTIONS=--max-old-space-size=<MB>`. This was not needed in the shipped runs and was not tested.
-
-**Interrupted run.** The script appends the baseline row first and the PEB row second. An interruption can leave one extra row in `smt_results.csv`. Remove incomplete rows by hand or move the CSV away. Leftover `temp_*` files and `target/` folders are overwritten by the next run.
+- **A run fails.** Delete `users.csv` and rerun.
+- **`nargo` or `bb` not found.** The installers use `~/.nargo/bin` and `~/.bb`. Open a new shell or add them to `PATH`.
+- **Interrupted run.** The baseline row is appended before the PEB row. Remove an incomplete trailing block from the CSV files before the next run.
 
 ## Repository layout
 
 ```
-benchmark.js                 Main script: users, populate, compile, prove, verify, append CSV
-smt_results.csv             Baseline results (one block of 14 rows per run)
-polynomial_results.csv       PEB results (same layout)
-circuit_complexity.csv       ACIR and Brillig opcode counts
-IMT_vs_PEB.ipynb             Results notebook, with requirements.txt
-graphs/                      Figures written by the notebook
-results/<env-slug>/          Raw rows and system_info.txt per run
-SECURITY_ANALYSIS.md         Summary of the security analysis
-CLEANUP_LOG.md               Changes made to prepare this artifact
-IMT/                         Merkle circuit (Noir package b2b_membership_imt) and helpers
-polynomial/                  PEB circuit (Noir package b2b_membership) and helpers
+benchmark.js               Benchmark driver
+smt_results.csv          Baseline results
+polynomial_results.csv    PEB results
+IMT_vs_PEB.ipynb          Results notebook (requirements.txt)
+graphs/                   Figures
+results/                  Raw rows and system details for each run
+circuit_complexity.csv    Opcode counts (circuit_info.sh regenerates it)
+SECURITY_ANALYSIS.md      Security analysis summary
+CLEANUP_LOG.md            Changes made to prepare this artifact
+IMT/                      Merkle circuit and helpers
+polynomial/               PEB circuit and helpers
 ```
 
-Inside the two folders, `utils/benchmark_*_helper.js` is used by `benchmark.js`. `IMT/utils/static_merkle_tree.js` builds the static tree. `merkle_tree.ts`, `polynomial_equation.ts` and the `test_circuit.sh` scripts are not used by `benchmark.js` and were not re-tested. `polynomial/README.md`, `POLYNOMIAL_DEGREE_UPDATE.md` and `REDEPLOY_VERIFIER.md` are older notes from the original application.
-
-## Citation, authors and license
+## Citation and license
 
 - Citation: TODO
-- Authors: TODO (anonymous during review)
 - License: TODO
-- Repository URL: TODO (`<ANONYMIZED-REPO-URL>`)
