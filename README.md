@@ -89,7 +89,7 @@ node --version
 Network access is needed in three places:
 
 - `nargo compile` fetches the Noir `poseidon` library (tag `v0.1.1`) from GitHub.
-- `npm install` runs inside `IMT/` and `polynomial/` every time you start `benchmark.js`.
+- `npm install` runs inside `IMT/` and `polynomial/` when `benchmark.js` reaches its setup step. The first step below installs them by hand because `benchmark.js` loads packages from these folders before that setup step.
 - `bb` downloads its CRS files on first use if they are missing.
 
 Get the code:
@@ -98,7 +98,11 @@ Get the code:
 git clone <ANONYMIZED-REPO-URL>
 cd <repo-folder>
 git checkout static-merkel-tree
+(cd IMT && npm install)
+(cd polynomial && npm install)
 ```
+
+Run the two `npm install` commands once after cloning. A fresh clone fails with `Cannot find module` if you skip them.
 
 ## Running
 
@@ -133,7 +137,7 @@ To get the shipped files back, run `git checkout -- smt_results.csv polynomial_r
 node benchmark.js --dry-run --count=128
 ```
 
-It should finish in about @@SMOKE@@ on a laptop-class machine. Look at the two `*_dryrun.csv` files. The proof size should be 7104 bytes for the SMT circuit and 7488 bytes for the PEB-A circuit. The vk size should be 1888 bytes for both.
+It should finish in about 15 seconds on the Run 2 machine. We measured 14 to 16 seconds, not counting the `npm install` time. Look at the two `*_dryrun.csv` files. The proof size should be 7104 bytes for the SMT circuit and 7488 bytes for the PEB-A circuit. The vk size should be 1888 bytes for both.
 
 `users.csv` is created in the repository root and reused by later runs. It is not tracked by git. See Troubleshooting before you reuse an old file.
 
