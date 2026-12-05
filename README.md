@@ -49,7 +49,6 @@ Get the code and install the Node packages once:
 
 ```bash
 git clone <ANONYMIZED-REPO-URL> && cd <repo-folder>
-git checkout v2-hardened-version
 (cd IMT && npm install)
 (cd polynomial && npm install)
 ```
