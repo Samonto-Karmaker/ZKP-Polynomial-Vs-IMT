@@ -1,0 +1,27 @@
+Benchmark System Information
+============================
+Provenance reconstructed on 2026-12-05 from author-provided information. Measurements were not re-run.
+
+Env-Slug:        ubuntu-ryzen7-7840u
+Run-ID:          ubuntu-ryzen7-7840u-run1
+Timestamp (UTC): not recorded
+Code Commit:     466e2431f47076b91af04f44a2bbe2a9a38c1325 (commit that added these rows. The commit the run used was not recorded.)
+Command:         not recorded
+Raw Output:      imt_results_run1.csv, polynomial_results_run1.csv (rows copied unedited from the root CSVs, stdout log not captured)
+
+Device:          not recorded
+Chip/CPU:        AMD Ryzen 7 7840U (author-provided)
+Cores:           8 (author-provided)
+RAM:             32 GB (author-provided)
+OS:              Ubuntu 24.04.4 (author-provided)
+Architecture:    not recorded
+Kernel:          not recorded
+Environment:     native (author-provided)
+
+Toolchain
+---------
+Node.js:         not recorded
+npm:             not recorded
+Nargo:           1.0.0-beta.15 (author-provided)
+Barretenberg bb: 3.0.0-nightly.20251104 (author-provided)
+Python:          not recorded
