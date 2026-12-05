@@ -11,6 +11,7 @@ users.csv
 !polynomial_results.csv
 !circuit_complexity.csv
 !smt_results.csv
+!results/**/*.csv
 
 # Build artifacts
 target/
