@@ -1,0 +1,9 @@
+# Python packages for IMT_vs_PEB.ipynb. Versions are the ones used to produce the committed outputs (Python 3.13).
+pandas==3.0.2
+numpy==2.4.4
+matplotlib==3.10.9
+seaborn==0.13.2
+ipykernel==7.2.0
+nbconvert==7.17.1
+nbformat==5.10.4
+nbclient==0.10.4
