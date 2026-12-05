@@ -45,12 +45,11 @@ curl -L https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/head
 bbup -v 3.0.0-nightly.20251104
 ```
 
-Get the code and install the Node packages once:
+Clone the repository, open its folder and install the Node packages once:
 
 ```bash
-git clone <ANONYMIZED-REPO-URL> && cd <repo-folder>
-(cd IMT && npm install)
-(cd polynomial && npm install)
+cd IMT && npm install && cd ..
+cd polynomial && npm install && cd ..
 ```
 
 Network access is needed for `npm install`, for `nargo compile` (it fetches the Noir `poseidon` library) and for the `bb` CRS download on first use.
