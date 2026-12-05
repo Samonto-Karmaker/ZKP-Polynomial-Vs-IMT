@@ -136,8 +136,3 @@ SECURITY_ANALYSIS.md     Security analysis summary
 IMT/                     Merkle circuit and helpers
 polynomial/              PEB circuit and helpers
 ```
-
-## Citation and license
-
-- Citation: TODO
-- License: TODO
