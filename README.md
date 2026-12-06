@@ -19,9 +19,9 @@ Mean over the 14 user counts. The speedup is the per-user population time of SMT
 
 | Run | Machine | Population speedup | Proof overhead |
 |---|---|---|---|
-| 1 | AMD Ryzen 7 7840U, Ubuntu 24.04 (primary) | 15.71x | 30.4% |
-| 2 | AMD Ryzen 5 7530U, Ubuntu 24.04 on WSL2 (reproduction) | 15.81x | 18.4% |
-| 3 | Apple M5, macOS 27.2 | 17.87x | 32.9% |
+| 1 | HP EliteBook, AMD Ryzen 7 7840U, Ubuntu 24.04 | 15.71x | 30.4% |
+| 2 | HP ProBook 445 G10, AMD Ryzen 5 7530U, Ubuntu 24.04 on WSL2 | 15.81x | 18.4% |
+| 3 | MacBook Air, Apple M5, macOS 27.2 | 17.87x | 32.9% |
 
 Proof size is 7104 bytes for the Merkle circuit and 7488 bytes for PEB-A. The verification key is 1888 bytes. These are identical in every run. Timings depend on the machine, so compare ratios within a run and not absolute times across machines. Raw rows and system details for each run are in `results/<run folder>/`.
 
