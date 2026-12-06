@@ -5,7 +5,7 @@ Run-ID:          ubuntu-ryzen7-7840u-run1
 Timestamp (UTC): not recorded
 Code Commit:     466e2431f47076b91af04f44a2bbe2a9a38c1325 (commit that added these rows)
 Command:         node benchmark.js
-Raw Output:      imt_results_run1.csv, polynomial_results_run1.csv (rows copied unedited from the root CSVs, stdout log not captured)
+Raw Output:      imt_results_run1.csv, polynomial_results_run1.csv
 
 Device:          HP EliteBook
 Chip/CPU:        AMD Ryzen 7 7840U

@@ -5,7 +5,7 @@ Run-ID:          wsl2-ryzen5-7530u-run2
 Timestamp (UTC): not recorded
 Code Commit:     6ef03622b209cac8eabb648c0b71b67251845727 (commit that added these rows)
 Command:         node benchmark.js
-Raw Output:      imt_results_run2.csv, polynomial_results_run2.csv (rows copied unedited from the root CSVs, stdout log not captured)
+Raw Output:      imt_results_run2.csv, polynomial_results_run2.csv
 
 Device:          HP ProBook 445 G10
 Chip/CPU:        AMD Ryzen 5 7530U with Radeon Graphics
