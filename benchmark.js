@@ -4,7 +4,7 @@ const crypto = require("crypto")
 const { spawnSync } = require("child_process")
 
 // Import Helpers
-const imtHelper = require("./IMT/utils/benchmark_imt_helper")
+const smtHelper = require("./SMT/utils/benchmark_smt_helper")
 const polyHelper = require("./polynomial/utils/benchmark_poly_helper")
 
 // Argument parsing
@@ -154,7 +154,7 @@ async function runBenchmark() {
 
     // Install dependencies once
     log("Installing dependencies...")
-    execute("npm install", "./IMT")
+    execute("npm install", "./SMT")
     execute("npm install", "./polynomial")
 
     for (const count of TARGET_COUNTS) {
@@ -170,12 +170,12 @@ async function runBenchmark() {
         // --- System 1: SMT ---
         log(`[SMT] Populating tree...`)
         const startSMT = process.hrtime.bigint()
-        const SMT_TREE = imtHelper.createStaticSMT(allSecrets)
+        const SMT_TREE = smtHelper.createStaticSMT(allSecrets)
         const endSMT = process.hrtime.bigint()
         const popTimeSMT = Number(endSMT - startSMT) / 1_000_000
 
         // Storage Measurement
-        const smtCsv = imtHelper.serializeIMTtoCSV(SMT_TREE)
+        const smtCsv = smtHelper.serializeSMTtoCSV(SMT_TREE)
         const smtStorageFile = "temp_smt_storage.csv"
         fs.writeFileSync(smtStorageFile, smtCsv)
         const smtStorageSize = getFileSize(smtStorageFile)
@@ -216,11 +216,11 @@ async function runBenchmark() {
         // Measure SMT
         let metricsSMT = await measureCircuit(
             "SMT",
-            "./IMT",
-            "b2b_membership_imt",
+            "./SMT",
+            "b2b_membership_smt",
             sampleUsers,
             (user) =>
-                imtHelper.generateProverToml(
+                smtHelper.generateProverToml(
                     SMT_TREE,
                     user.index,
                     user.secret,
@@ -251,7 +251,7 @@ async function runBenchmark() {
             SMT_CSV_FILE,
             count,
             metricsSMT,
-            getFileSize("./IMT/circuit/target/vk"),
+            getFileSize("./SMT/circuit/target/vk"),
             popTimeSMT,
             smtStorageSize
         )

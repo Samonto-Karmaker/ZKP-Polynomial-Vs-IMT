@@ -1,5 +1,5 @@
 {
-    "name": "b2b-membership-imt",
+    "name": "b2b-membership-smt",
     "version": "1.0.0",
     "description": "Incremental Merkle Tree membership verification for B2B ZKP",
     "dependencies": {

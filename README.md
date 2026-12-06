@@ -2,7 +2,7 @@
 
 Benchmarks for zero-knowledge set membership proofs. A Merkle tree baseline is compared with Polynomial Equation Batching (PEB) for 128 to 1,048,576 members. The circuits are written in [Noir](https://noir-lang.org/) and proved with [Barretenberg](https://github.com/AztecProtocol/aztec-packages) (`bb`, UltraHonk).
 
-**This branch (`static-merkel-tree`): static Merkle tree (SMT) vs PEB-A.** The tree is rebuilt in one bulk pass for every user count. The folder `IMT/` and the Noir package `b2b_membership_imt` keep their names from the IMT branches. The circuit is the same.
+**This branch (`static-merkel-tree`): static Merkle tree (SMT) vs PEB-A.** The tree is rebuilt in one bulk pass for every user count. The Merkle membership circuit is the same as on the IMT branches. Only the tree build differs.
 
 | Branch | Baseline | PEB variant |
 |---|---|---|
@@ -48,7 +48,7 @@ bbup -v 3.0.0-nightly.20251104
 Clone the repository, open its folder and install the Node packages once:
 
 ```bash
-cd IMT && npm install && cd ..
+cd SMT && npm install && cd ..
 cd polynomial && npm install && cd ..
 ```
 
@@ -131,6 +131,6 @@ graphs/                  Figures
 results/                 Raw rows and system details for each run
 circuit_complexity.csv   Opcode counts (circuit_info.sh regenerates it)
 SECURITY_ANALYSIS.md     Security analysis summary
-IMT/                     Merkle circuit and helpers
+SMT/                     Merkle circuit and helpers
 polynomial/              PEB circuit and helpers
 ```

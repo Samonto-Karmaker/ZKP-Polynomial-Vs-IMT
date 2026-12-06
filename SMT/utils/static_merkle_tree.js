@@ -1,4 +1,4 @@
-// IMT/utils/static_merkle_tree.js
+// SMT/utils/static_merkle_tree.js
 const { realPoseidon2Hash, FIELD_PRIME, TREE_DEPTH } = require("./test_data_generator")
 
 function toPositiveField(value) {

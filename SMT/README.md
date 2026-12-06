@@ -20,7 +20,7 @@ An alternative implementation of the B2B Membership ZKP system using **Increment
 ## 🏗️ Architecture
 
 ```
-IMT/
+SMT/
 ├── circuit/
 │   ├── src/main.nr      # Noir circuit
 │   ├── Nargo.toml       # Circuit config
@@ -60,7 +60,7 @@ flowchart TD
 ## 🛠️ Installation
 
 ```bash
-cd IMT
+cd SMT
 npm install
 ```
 
@@ -83,8 +83,8 @@ nargo compile
 
 ```bash
 nargo execute
-bb write_vk -b ./target/b2b_membership_imt.json -o ./target --oracle_hash keccak
-bb prove -b ./target/b2b_membership_imt.json -w ./target/b2b_membership_imt.gz -o ./target --oracle_hash keccak
+bb write_vk -b ./target/b2b_membership_smt.json -o ./target --oracle_hash keccak
+bb prove -b ./target/b2b_membership_smt.json -w ./target/b2b_membership_smt.gz -o ./target --oracle_hash keccak
 ```
 
 ### 4. Verify Proof
