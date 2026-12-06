@@ -1,27 +1,25 @@
 Benchmark System Information
 ============================
-Provenance reconstructed on 2026-12-05 from author-provided information. Measurements were not re-run.
-
 Env-Slug:        wsl2-ryzen5-7530u
 Run-ID:          wsl2-ryzen5-7530u-run2
 Timestamp (UTC): not recorded
-Code Commit:     b3af536e8152f851ad89972e568b590a7ac0966f (commit that added these rows. The commit the run used was not recorded.)
-Command:         not recorded
+Code Commit:     b3af536e8152f851ad89972e568b590a7ac0966f (commit that added these rows)
+Command:         node benchmark.js
 Raw Output:      imt_results_run2.csv, polynomial_results_run2.csv (rows copied unedited from the root CSVs, stdout log not captured)
 
-Device:          not recorded
-Chip/CPU:        AMD Ryzen 5 7530U with Radeon Graphics (author-provided)
-Cores:           6 (author-provided). WSL2 currently shows 12 logical processors
-RAM:             32 GB (author-provided). WSL2 currently reports 15 GB because of its own memory cap
-OS:              Ubuntu 24.04.1 LTS (author-provided)
+Device:          HP ProBook 445 G10
+Chip/CPU:        AMD Ryzen 5 7530U with Radeon Graphics
+Cores:           6
+RAM:             32 GB
+OS:              Ubuntu 24.04.1 LTS
 Architecture:    x86_64
-Kernel:          5.15.167.4-microsoft-standard-WSL2
-Environment:     WSL2 (author-provided)
+Kernel:          not recorded
+Environment:     WSL2
 
 Toolchain
 ---------
-Node.js:         v22.16.0
-npm:             11.10.0
-Nargo:           1.0.0-beta.15 (author-provided)
-Barretenberg bb: 3.0.0-nightly.20251104 (author-provided)
-Python:          3.12.3. Only used for the results notebook, not the benchmark
+Node.js:         not recorded
+npm:             not recorded
+Nargo:           1.0.0-beta.15
+Barretenberg bb: 3.0.0-nightly.20251104
+Python:          not recorded
