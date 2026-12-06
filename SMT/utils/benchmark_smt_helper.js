@@ -1,4 +1,4 @@
-// IMT/utils/benchmark_imt_helper.js
+// SMT/utils/benchmark_smt_helper.js
 const {
     StaticMerkleTree,
     realPoseidon2Hash,
@@ -67,7 +67,7 @@ path_indices = [${pathIndices.map((p) => `"${p}"`).join(", ")}]
 
 module.exports = {
     createStaticSMT,
-    serializeIMTtoCSV: serializeSMTtoCSV,
+    serializeSMTtoCSV,
     generateProverToml,
 }
 

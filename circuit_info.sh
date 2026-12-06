@@ -6,7 +6,7 @@ echo "Extracting circuit information..."
 echo "circuit,package,function,expression_width,acir_opcodes,brillig_opcodes" > circuit_complexity.csv
 
 # Extract IMT main function only
-cd IMT/circuit
+cd SMT/circuit
 nargo info | grep "main" | awk -F'|' '
 {
     gsub(/^[ \t]+|[ \t]+$/, "", $2);

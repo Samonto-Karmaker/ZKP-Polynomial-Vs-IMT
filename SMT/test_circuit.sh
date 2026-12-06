@@ -1,11 +1,11 @@
 #!/bin/bash
-# IMT/test_circuit.sh
+# SMT/test_circuit.sh
 # Test script for IMT membership ZKP circuit
 
 echo "🚀 Starting IMT ZKP Circuit Test"
 echo "================================"
 
-# Navigate to IMT directory
+# Navigate to SMT directory
 cd "$(dirname "$0")"
 
 echo "📋 Step 1: Installing dependencies..."
@@ -55,7 +55,7 @@ fi
 echo "✅ Witness generated successfully"
 
 echo "🔓 Step 5: Generating verification key..."
-bb write_vk -b ./target/b2b_membership_imt.json -o ./target --oracle_hash keccak
+bb write_vk -b ./target/b2b_membership_smt.json -o ./target --oracle_hash keccak
 
 if [ $? -ne 0 ]; then
     echo "❌ Verification key generation failed!"
@@ -75,7 +75,7 @@ fi
 echo "✅ Solidity verifier contract generated successfully"
 
 echo "🔍 Step 7: Generating proof..."
-bb prove -b ./target/b2b_membership_imt.json -w ./target/b2b_membership_imt.gz -o ./target --oracle_hash keccak
+bb prove -b ./target/b2b_membership_smt.json -w ./target/b2b_membership_smt.gz -o ./target --oracle_hash keccak
 
 if [ $? -ne 0 ]; then
     echo "❌ Proof generation failed!"
@@ -112,8 +112,8 @@ echo "🎯 The B2B Membership IMT ZKP circuit is working correctly!"
 
 echo ""
 echo "📁 Generated Files:"
-echo "- Circuit bytecode: ./circuit/target/b2b_membership_imt.json"
-echo "- Witness: ./circuit/target/b2b_membership_imt.gz"
+echo "- Circuit bytecode: ./circuit/target/b2b_membership_smt.json"
+echo "- Witness: ./circuit/target/b2b_membership_smt.gz"
 echo "- Verification key: ./circuit/target/vk"
 echo "- Proof: ./circuit/target/proof"
 echo "- Solidity verifier: ./circuit/target/Verifier.sol"

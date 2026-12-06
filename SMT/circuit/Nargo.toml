@@ -1,5 +1,5 @@
 [package]
-name = "b2b_membership_imt"
+name = "b2b_membership_smt"
 type = "bin"
 authors = ["Anonymous"]
 

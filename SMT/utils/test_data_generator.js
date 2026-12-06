@@ -1,4 +1,4 @@
-// IMT/utils/test_data_generator.js
+// SMT/utils/test_data_generator.js
 // Generates test data for the IMT circuit
 
 const crypto = require("crypto")
