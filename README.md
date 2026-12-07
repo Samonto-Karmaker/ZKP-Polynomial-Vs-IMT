@@ -91,6 +91,8 @@ flowchart LR
 
 The population timer excludes user generation, serialization and all `nargo` and `bb` steps.
 
+The PEB population timer covers `Add` only. `node commit_cost.js` measures `Commit` separately.
+
 ## Implementation
 
 | Item | Value |
