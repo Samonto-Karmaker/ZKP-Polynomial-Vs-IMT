@@ -1,0 +1,5 @@
+2026-12-07
+v22.16.0
+node v22.16.0, 100 batches x 10 rounds per variant
+PEB-A: build=5.739 (sd 1.987) ms  commit=16.191 (sd 5.689) ms  commit/build=2.82 (sd 0.03)
+PEB-B: build=8.132 (sd 1.613) ms  commit=22.816 (sd 4.211) ms  commit/build=2.81 (sd 0.06)
