@@ -91,7 +91,7 @@ flowchart LR
 
 The population timer excludes user generation, serialization and all `nargo` and `bb` steps.
 
-The PEB population timer covers `Add` only. `node commit_cost.js` measures `Commit` separately.
+The PEB population timer covers `Add` only. `node commit_cost.js` measures `Commit` separately. The Run 2 numbers are in [`results/wsl2-ryzen5-7530u/commit_cost_run2.txt`](results/wsl2-ryzen5-7530u/commit_cost_run2.txt), where `commit` is the time of one `Commit` call in ms (mean and standard deviation).
 
 ## Implementation
 
