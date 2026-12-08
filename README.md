@@ -60,7 +60,9 @@ Run all commands from the repository root.
 
 ```bash
 node benchmark.js --dry-run --count=128   # smoke test, about 15 seconds
+rm -f users.csv                           # reset the generated users
 node benchmark.js --count=N               # one user count
+rm -f users.csv                           # reset the generated users
 node benchmark.js                         # all 14 counts, 128 to 1,048,576
 ```
 
