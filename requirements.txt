@@ -1,4 +1,4 @@
-# Python packages for IMT_vs_PEB.ipynb. Versions are the ones used to produce the committed outputs (Python 3.13).
+# Python packages for SMT_vs_PEB.ipynb. Versions are the ones used to produce the committed outputs (Python 3.13).
 pandas==3.0.2
 numpy==2.4.4
 matplotlib==3.10.9
