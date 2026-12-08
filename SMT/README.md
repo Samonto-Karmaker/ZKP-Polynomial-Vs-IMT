@@ -1,19 +1,14 @@
-> **Note.** The steps below were written for an earlier version of this project.
-> `nargo prove` and `nargo verify` do not exist in Nargo 1.0.0-beta.15.
-> The benchmark uses `nargo compile`, `nargo execute`, `bb write_vk`, `bb prove` and `bb verify`.
-> See `test_circuit.sh` for the exact commands. For the benchmark itself see the README in the repository root.
+# B2B Membership Zero-Knowledge Proof System (SMT)
 
-# B2B Membership Zero-Knowledge Proof System (IMT)
+The Merkle baseline of this branch, using a **static Merkle tree** instead of polynomial commitments. The whole tree is built in one bulk pass from all member secrets. For the benchmark itself see the README in the repository root.
 
-An alternative implementation of the B2B Membership ZKP system using **Incremental Merkle Trees** instead of polynomial commitments.
+## 📊 Comparison: Polynomial vs SMT
 
-## 📊 Comparison: Polynomial vs IMT
-
-| Aspect               | Polynomial                    | IMT                            |
+| Aspect               | Polynomial                    | SMT                            |
 | -------------------- | ----------------------------- | ------------------------------ |
 | **Membership Proof** | Secret is root: P(secret) = 0 | Secret is leaf with valid path |
 | **Commitment**       | Polynomial hash               | Merkle root                    |
-| **Update Cost**      | O(n) - rebuild; n = 129       | O(log n) - path only           |
+| **Update Cost**      | O(n) - rebuild; n = 129       | O(n) - rebuild the tree        |
 | **Proof Size**       | Constant (129 values)         | O(log n) path (20 values)      |
 | **Max Members**      | 128 per batch                 | 2^20 ≈ 1M per tree             |
 
@@ -26,8 +21,10 @@ SMT/
 │   ├── Nargo.toml       # Circuit config
 │   └── Prover.toml      # Test inputs
 ├── utils/
-│   ├── merkle_tree.ts   # IMT implementation
-│   └── test_data_generator.js
+│   ├── static_merkle_tree.js    # Static tree used by the benchmark
+│   ├── benchmark_smt_helper.js  # Benchmark interface
+│   ├── test_data_generator.js   # Test inputs, hash and constants
+│   └── merkle_tree.ts           # Incremental tree, not used by the benchmark
 ├── package.json
 ├── test_circuit.sh
 └── README.md
@@ -39,10 +36,10 @@ SMT/
 
 ```mermaid
 flowchart TD
-    A[Add User] --> B[secret = hash -> email + salt]
+    A[Collect all users] --> B[secret = hash -> email + salt]
     B --> C[leaf = poseidon2 -> secret]
-    C --> D[Insert leaf into IMT]
-    D --> E[Emit new Merkle root on-chain]
+    C --> D[Build the tree in one bulk pass]
+    D --> E[Publish the Merkle root]
 ```
 
 ### Proof Generation & Verification
@@ -123,12 +120,13 @@ bb verify -k ./target/vk -p ./target/proof --oracle_hash keccak
 -   **Zero-Knowledge**: Membership proven without revealing identity
 -   **Nullifiers**: Prevent verification replay
 -   **KYC Enforcement**: Cryptographic compliance check
--   **Incremental Updates**: O(log n) member addition/removal
 
 ## 📁 File Descriptions
 
 | File                           | Purpose                                  |
 | ------------------------------ | ---------------------------------------- |
 | `circuit/src/main.nr`          | Noir circuit verifying Merkle membership |
-| `utils/merkle_tree.ts`         | TypeScript IMT with insert/update/delete |
+| `utils/static_merkle_tree.js`     | Static tree: bulk build and Merkle paths |
+| `utils/benchmark_smt_helper.js`   | Tree creation, storage and Prover.toml   |
+| `utils/merkle_tree.ts`            | Incremental tree, not used by benchmark  |
 | `utils/test_data_generator.js` | Generates Prover.toml test data          |

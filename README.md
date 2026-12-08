@@ -113,10 +113,10 @@ The PEB population timer covers `Add` only. `node commit_cost.js` measures `Comm
 
 ```bash
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute --inplace IMT_vs_PEB.ipynb
+jupyter nbconvert --to notebook --execute --inplace SMT_vs_PEB.ipynb
 ```
 
-`IMT_vs_PEB.ipynb` reads `smt_results.csv` and `polynomial_results.csv`, detects the runs by itself and writes the figures to `graphs/`. To add a run, execute `node benchmark.js` on the new machine, optionally describe the machine in `RUN_META` (first code cell), and rerun the notebook.
+`SMT_vs_PEB.ipynb` reads `smt_results.csv` and `polynomial_results.csv`, detects the runs by itself and writes the figures to `graphs/`. To add a run, execute `node benchmark.js` on the new machine, optionally describe the machine in `RUN_META` (first code cell), and rerun the notebook.
 
 ## Troubleshooting
 
@@ -130,7 +130,7 @@ jupyter nbconvert --to notebook --execute --inplace IMT_vs_PEB.ipynb
 benchmark.js             Benchmark driver
 smt_results.csv          Baseline results
 polynomial_results.csv   PEB results
-IMT_vs_PEB.ipynb         Results notebook (requirements.txt)
+SMT_vs_PEB.ipynb         Results notebook (requirements.txt)
 graphs/                  Figures
 results/                 Raw rows and system details for each run
 circuit_complexity.csv   Opcode counts (circuit_info.sh regenerates it)
