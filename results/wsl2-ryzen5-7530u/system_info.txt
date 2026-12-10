@@ -10,7 +10,7 @@ Raw Output:      imt_results_run2.csv, polynomial_results_run2.csv
 Device:          HP ProBook 445 G10
 Chip/CPU:        AMD Ryzen 5 7530U with Radeon Graphics
 Cores:           6
-RAM:             32 GB
+RAM:             32 GB (host), 16 GB available to WSL2 (default limit, no .wslconfig)
 OS:              Ubuntu 24.04.1 LTS
 Architecture:    x86_64
 Kernel:          5.15.167.4-microsoft-standard-WSL2
