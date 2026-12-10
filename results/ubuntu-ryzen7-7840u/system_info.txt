@@ -7,19 +7,21 @@ Code Commit:     bd8e0710627eb3914339df00ba77f3ae72a8ec38 (commit that added the
 Command:         node benchmark.js
 Raw Output:      smt_results_run1.csv, polynomial_results_run1.csv
 
-Device:          HP EliteBook
+Device:          HP EliteBook 845 14 inch G10 Notebook PC
 Chip/CPU:        AMD Ryzen 7 7840U
 Cores:           8
 RAM:             32 GB
 OS:              Ubuntu 24.04.4
 Architecture:    x86_64
-Kernel:          not recorded
+Kernel:          7.0.0-44-generic
 Environment:     native
 
 Toolchain
 ---------
-Node.js:         not recorded
-npm:             not recorded
-Nargo:           1.0.0-beta.15
+Node.js:         v24.10.0
+npm:             11.6.1
+Nargo:           1.0.0-beta.15 (noirc 1.0.0-beta.15+83245db91dcf63420ef4bcbbd85b98f397fee663)
 Barretenberg bb: 3.0.0-nightly.20251104
-Python:          not recorded
+Python:          3.12.3 (only used for the results notebook, not the benchmark)
+
+Kernel, Node.js, npm, Python and the Nargo commit were recorded on 2026-12-07, after the run.
