@@ -13,13 +13,15 @@ Cores:           6
 RAM:             32 GB
 OS:              Ubuntu 24.04.1 LTS
 Architecture:    x86_64
-Kernel:          not recorded
+Kernel:          5.15.167.4-microsoft-standard-WSL2
 Environment:     WSL2
 
 Toolchain
 ---------
-Node.js:         not recorded
-npm:             not recorded
-Nargo:           1.0.0-beta.15
+Node.js:         v22.16.0
+npm:             11.10.0
+Nargo:           1.0.0-beta.15 (noirc 1.0.0-beta.15+5a85979f1b8a05345cf488e7f3f8c400636afa50)
 Barretenberg bb: 3.0.0-nightly.20251104
-Python:          not recorded
+Python:          3.12.3 (only used for the results notebook, not the benchmark)
+
+Kernel, Node.js, npm, Python and the Nargo commit were recorded on 2026-12-10, after the run.
