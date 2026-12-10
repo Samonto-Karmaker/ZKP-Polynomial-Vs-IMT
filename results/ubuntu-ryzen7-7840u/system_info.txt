@@ -23,5 +23,3 @@ npm:             11.6.1
 Nargo:           1.0.0-beta.15 (noirc 1.0.0-beta.15+83245db91dcf63420ef4bcbbd85b98f397fee663)
 Barretenberg bb: 3.0.0-nightly.20251104
 Python:          3.12.3 (only used for the results notebook, not the benchmark)
-
-Kernel, Node.js, npm, Python and the Nargo commit were recorded on 2026-12-07, after the run.
