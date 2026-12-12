@@ -7,16 +7,6 @@
 
 An alternative implementation of the B2B Membership ZKP system using **Incremental Merkle Trees** instead of polynomial commitments.
 
-## 📊 Comparison: Polynomial vs IMT
-
-| Aspect               | Polynomial                    | IMT                            |
-| -------------------- | ----------------------------- | ------------------------------ |
-| **Membership Proof** | Secret is root: P(secret) = 0 | Secret is leaf with valid path |
-| **Commitment**       | Polynomial hash               | Merkle root                    |
-| **Update Cost**      | O(n) - rebuild; n = 129       | O(log n) - path only           |
-| **Proof Size**       | Constant (129 values)         | O(log n) path (20 values)      |
-| **Max Members**      | 128 per batch                 | 2^20 ≈ 1M per tree             |
-
 ## 🏗️ Architecture
 
 ```
@@ -117,13 +107,6 @@ bb verify -k ./target/vk -p ./target/proof --oracle_hash keccak
 -   **Depth**: 20 (configurable in `main.nr`)
 -   **Max Leaves**: 2^20 = 1,048,576
 -   **Hash Function**: Poseidon2 (same as polynomial module)
-
-## 🔐 Security Features
-
--   **Zero-Knowledge**: Membership proven without revealing identity
--   **Nullifiers**: Prevent verification replay
--   **KYC Enforcement**: Cryptographic compliance check
--   **Incremental Updates**: O(log n) member addition/removal
 
 ## 📁 File Descriptions
 
