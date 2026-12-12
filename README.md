@@ -34,7 +34,7 @@ Use Linux, macOS or WSL2. Tool versions used for all results:
 | Nargo (Noir) | 1.0.0-beta.15 |
 | Barretenberg `bb` | 3.0.0-nightly.20251104 |
 | Node.js | v22 or newer |
-| Python (notebook only) | 3.13 |
+| Python (notebook only) | 3.12 or newer |
 
 Install the tools with the official installers ([Noir docs](https://noir-lang.org/docs/getting_started/quick_start)), then open a new shell:
 
@@ -135,6 +135,11 @@ graphs/                  Figures
 results/                 Raw rows and system details for each run
 circuit_complexity.csv   Opcode counts (circuit_info.sh regenerates it)
 SECURITY_ANALYSIS.md     Security analysis summary
+LICENSE                  MIT license
 IMT/                     Merkle circuit and helpers
 polynomial/              PEB circuit and helpers
 ```
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
